@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://1qyjoiodk55s"]
+
+[ext_resource type="Script" uid="uid://cyfbxnx183kfp" path="res://scenes/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://bnxv43vu48kow" path="res://entities/fighter/fighter.tscn" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://h881wl1tgman" path="res://scenes/camera_pivot.gd" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cb5do8tkyaax7" path="res://entities/ring/big_ring.tscn" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://cvupa6qx2vd4f" path="res://entities/ring/ring.gd" id="5_tbgi4"]
+
+[sub_resource type="Environment" id="Environment_g3fuj"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+
+[node name="Main" type="Node3D" unique_id=1466248863 node_paths=PackedStringArray("fighter_p1", "fighter_p2")]
+script = ExtResource("1_sugp2")
+fighter_p1 = NodePath("Fighter1")
+fighter_p2 = NodePath("Fighter2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=289392677]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+layers = 7
+shadow_enabled = true
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=358920362]
+script = ExtResource("2_jyhfs")
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1315235642]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 5.5, 6, 5.5)
+
+[node name="Fighter1" parent="." unique_id=1131448372 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -4, 1, 4)
+
+[node name="Fighter2" parent="." unique_id=490510868 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 4, 1, -4)
+id = 1
+control_device = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=319778853]
+environment = SubResource("Environment_g3fuj")
+
+[node name="BigRing" parent="." unique_id=572833338 instance=ExtResource("4_jyhfs")]
+script = ExtResource("5_tbgi4")

@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://bnxv43vu48kow"]
+
+[ext_resource type="Script" uid="uid://c7w6op84fkru2" path="res://entities/fighter/fighter.gd" id="1_8pydt"]
+[ext_resource type="Script" uid="uid://cbao1lylxmppf" path="res://entities/fighter/fighter_input.gd" id="2_q3ucg"]
+[ext_resource type="Material" uid="uid://bqnaunw70wj05" path="res://entities/fighter/fighter_one.tres" id="2_q4cyi"]
+[ext_resource type="Material" uid="uid://ciacuq30mf2w7" path="res://entities/fighter/fighter_two.tres" id="3_uyvtc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8pydt"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uyvtc"]
+radius = 0.25
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g3fuj"]
+radius = 0.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_g3fuj"]
+material = ExtResource("2_q4cyi")
+size = Vector3(0.5, 0.125, 0.25)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g3fuj"]
+radius = 0.25
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s5xch"]
+friction = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g3fuj"]
+size = Vector3(1, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uyvtc"]
+size = Vector3(0, 0.25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q4cyi"]
+size = Vector3(1, 0.25, 0)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_uu3oj"]
+radius = 0.125
+height = 1.0
+
+[node name="Fighter" type="RigidBody3D" unique_id=1131448372]
+collision_layer = 2
+collision_mask = 7
+mass = 50.0
+physics_material_override = SubResource("PhysicsMaterial_8pydt")
+script = ExtResource("1_8pydt")
+fighter_one_material = ExtResource("2_q4cyi")
+fighter_two_material = ExtResource("3_uyvtc")
+
+[node name="FighterInput" type="Node" parent="." unique_id=1286048596]
+script = ExtResource("2_q3ucg")
+
+[node name="HeadCollisionShape3D" type="CollisionShape3D" parent="." unique_id=1790664789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0007324219, 0.75, 0)
+shape = SubResource("SphereShape3D_uyvtc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2117331678]
+mesh = SubResource("CapsuleMesh_g3fuj")
+
+[node name="MeshFace" type="MeshInstance3D" parent="." unique_id=1056380480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.25)
+mesh = SubResource("BoxMesh_g3fuj")
+
+[node name="LegsCollisionShape3D" type="CollisionShape3D" parent="." unique_id=456670799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+shape = SubResource("SphereShape3D_g3fuj")
+
+[node name="HingeJoint3D" type="HingeJoint3D" parent="." unique_id=58566132]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.375, 0)
+node_a = NodePath("..")
+node_b = NodePath("../Arms")
+
+[node name="Arms" type="RigidBody3D" parent="." unique_id=649559065]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+collision_layer = 4
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_s5xch")
+gravity_scale = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Arms" unique_id=707942247]
+shape = SubResource("BoxShape3D_g3fuj")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Arms" unique_id=1597866082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+shape = SubResource("BoxShape3D_uyvtc")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Arms" unique_id=1976124315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+shape = SubResource("BoxShape3D_uyvtc")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Arms" unique_id=1607137183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+shape = SubResource("BoxShape3D_q4cyi")
+
+[node name="MeshLeft3D" type="MeshInstance3D" parent="Arms" unique_id=1116917268]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.375, 0, 0)
+mesh = SubResource("CapsuleMesh_uu3oj")
+
+[node name="MeshRight3D" type="MeshInstance3D" parent="Arms" unique_id=2120922742]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.375, 0, 0)
+mesh = SubResource("CapsuleMesh_uu3oj")
