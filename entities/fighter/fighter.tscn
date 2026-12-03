@@ -7,8 +7,8 @@
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8pydt"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_uyvtc"]
-radius = 0.25
+[sub_resource type="BoxShape3D" id="BoxShape3D_wa37e"]
+size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g3fuj"]
 radius = 0.25
@@ -41,6 +41,8 @@ collision_layer = 2
 collision_mask = 7
 mass = 50.0
 physics_material_override = SubResource("PhysicsMaterial_8pydt")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.87, 0)
 script = ExtResource("1_8pydt")
 fighter_one_material = ExtResource("2_q4cyi")
 fighter_two_material = ExtResource("3_uyvtc")
@@ -50,7 +52,7 @@ script = ExtResource("2_q3ucg")
 
 [node name="HeadCollisionShape3D" type="CollisionShape3D" parent="." unique_id=1790664789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0007324219, 0.75, 0)
-shape = SubResource("SphereShape3D_uyvtc")
+shape = SubResource("BoxShape3D_wa37e")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2117331678]
 mesh = SubResource("CapsuleMesh_g3fuj")

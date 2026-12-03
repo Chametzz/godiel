@@ -1,7 +1,7 @@
 class_name Fighter
 extends RigidBody3D
 
-@export var id : int = 0
+@export var id: int = 0
 @export var fighter_one_material: Material
 @export var fighter_two_material: Material
 
@@ -10,7 +10,7 @@ extends RigidBody3D
 @export var turn_speed: float = 3.2
 @export var spin_speed: float = 20.0
 @export var spin_impulse: float = 1000.0
-@export var jump_impulse: float = 200.0 
+@export var jump_impulse: float = 200.0
 
 @export_category("Wobble")
 @export var upright_stiffness: float = 7500.0
@@ -72,7 +72,7 @@ func _physics_process(delta: float) -> void:
 
 func _handle_turning() -> void:
 	var turn_input := fighter_input.get_turn_axis() if fighter_input != null else 0.0
-	angular_velocity.y = -turn_input * turn_speed
+	angular_velocity.y = - turn_input * turn_speed
 
 
 func _handle_movement() -> void:
@@ -108,7 +108,6 @@ func _is_on_floor() -> bool:
 			return true
 	return false
 
-
 func _apply_wobbly_upright_torque(delta: float) -> void:
 	if not _is_on_floor():
 		return
@@ -117,10 +116,9 @@ func _apply_wobbly_upright_torque(delta: float) -> void:
 	var tilt_axis := current_up.cross(Vector3.UP)
 	var tilt_angle := current_up.angle_to(Vector3.UP)
 
-	var correction := tilt_axis * (tilt_angle * upright_stiffness) - angular_velocity * upright_damping# * delta
+	var correction := tilt_axis * (tilt_angle * upright_stiffness) - angular_velocity * upright_damping
 	correction.y = 0.0
 	apply_torque(correction)
-
 
 func _apply_spin() -> void:
 	var axis := fighter_input.get_spin_axis() if fighter_input != null else 0.0
