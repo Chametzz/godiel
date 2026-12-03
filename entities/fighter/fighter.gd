@@ -117,6 +117,7 @@ func _apply_wobbly_upright_torque(delta: float) -> void:
 	var tilt_angle := current_up.angle_to(Vector3.UP)
 
 	var correction := tilt_axis * (tilt_angle * upright_stiffness) - angular_velocity * upright_damping
+	
 	correction.y = 0.0
 	apply_torque(correction)
 
